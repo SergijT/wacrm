@@ -77,6 +77,11 @@ const nextConfig: NextConfig = {
   // Docker image can run without node_modules or the Next CLI.
   // Harmless outside Docker: `next start` keeps working as before.
   output: "standalone",
+  // The ticket image route reads its fonts from disk at request time;
+  // make sure they ship with that route's server bundle.
+  outputFileTracingIncludes: {
+    "/api/ticket": ["./assets/ticket/**/*"],
+  },
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",
     cpus: 4,

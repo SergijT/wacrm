@@ -584,6 +584,21 @@ function interpolateVars(template: string, vars: Record<string, unknown>): strin
 }
 
 /**
+ * `interpolateVars` for a URL: each value is percent-encoded so a
+ * captured answer ("Олена", "Anna & Max") lands as one query value
+ * instead of breaking the link. Lets a `send_media` node point at a
+ * personalised image, e.g. `/api/ticket?name={{vars.name}}`. A URL
+ * without placeholders is returned unchanged.
+ */
+function interpolateUrlVars(template: string, vars: Record<string, unknown>): string {
+  if (!template) return "";
+  return template.replace(/\{\{vars\.([a-zA-Z0-9_]+)\}\}/g, (_, key) => {
+    const v = vars[key];
+    return v === undefined || v === null ? "" : encodeURIComponent(String(v));
+  });
+}
+
+/**
  * `interpolateVars` for optional config fields (header_text, footer_text,
  * list section titles, row descriptions). An absent field stays absent
  * — `interpolateVars(undefined)` would return "" and meta-api treats
@@ -689,7 +704,7 @@ async function advanceFromNodeKey(
           conversationId: run.conversation_id!,
           contactId: run.contact_id!,
           kind: cfg.media_type,
-          link: cfg.media_url,
+          link: interpolateUrlVars(cfg.media_url, run.vars),
           caption: cfg.caption
             ? interpolateVars(cfg.caption, run.vars)
             : undefined,
