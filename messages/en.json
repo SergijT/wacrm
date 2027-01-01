@@ -1353,7 +1353,7 @@
           "time_of_day": "Time of day"
         },
         "operandLabel": "Operand",
-        "placeholderTime": "HH:mm-HH:mm",
+        "placeholderTime": "HH:mm-HH:mm, optional +weekend +holidays",
         "timezoneLabel": "Time zone",
         "placeholderContact": "name / email / company",
         "placeholderTag": "tag id",
