@@ -1292,6 +1292,11 @@ async function startNewRun(
       conversation_id: input.conversationId,
       status: "active",
       current_node_key: flow.entry_node_id,
+      // Keep the message that started the run. Campaign links prefill
+      // more than the keyword ("Ганновер Владислав"), and the extra
+      // words say who shared the link — nodes and tag-triggered
+      // automations can read it as {{vars.trigger_text}}.
+      vars: { trigger_text: entryTriggerTexts(input.message)[0] ?? "" },
     })
     .select("*")
     .maybeSingle();
